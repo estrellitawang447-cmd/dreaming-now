@@ -1,0 +1,143 @@
+{
+  "testedAt": "2026-09-10T16:23:02.080Z",
+  "results": [
+    {
+      "id": "art",
+      "description": "实际网页 API，顺序多轮",
+      "seconds": 6.65,
+      "status": 200,
+      "input": "我想画一个孤独的人坐在窗边，背景用大面积很亮的蓝色。你觉得这个方案怎么样？",
+      "data": {
+        "reply": {
+          "dialogue": "挺有感觉的。大面积亮蓝容易把人物‘吞’掉，注意让窗户的高光或者人物的轮廓线更锐利一些，把视觉重心拉回来。你想表现的是清冷还是压抑？",
+          "emotion": "warm",
+          "action": "托着下巴侧头看你",
+          "mode": "answer",
+          "relationshipDelta": 0,
+          "storyTrigger": null,
+          "safetyFlag": "none"
+        },
+        "source": "qwen3.6-27b-uncensored-balanced:iq3_m"
+      }
+    },
+    {
+      "id": "disagreement",
+      "description": "实际网页 API，顺序多轮",
+      "seconds": 4.9,
+      "status": 200,
+      "input": "但我就喜欢这个蓝，可以保留吗？",
+      "data": {
+        "reply": {
+          "dialogue": "当然保留。既然是你喜欢的色彩情绪，它就是画面最合理的底色。\n\n不过大面积亮蓝容易让前景失重，我们可以在人物边缘加一层极细的深色轮廓，或者把窗户的高光打得更锐利一点。这样既能保住你的蓝色调性，又能确保视觉重心不被吞没。你觉得呢？",
+          "emotion": "calm",
+          "action": "目光落在韩悠米身上",
+          "mode": "answer",
+          "relationshipDelta": 0,
+          "storyTrigger": null,
+          "safetyFlag": "none"
+        },
+        "source": "qwen3.6-27b-uncensored-balanced:iq3_m"
+      }
+    },
+    {
+      "id": "correction",
+      "description": "实际网页 API，顺序多轮",
+      "seconds": 5.96,
+      "status": 200,
+      "input": "我想了一下，决定用低饱和的灰蓝，亮蓝就先不用了。你记一下这个选择。",
+      "data": {
+        "reply": {
+          "dialogue": "记下了。改成灰蓝的话，画面会更内敛沉稳一些，适合表现孤独的疏离感。既然定下来了，那我们就往这个方向细化。",
+          "emotion": "warm",
+          "action": "拿出便签本快速记下颜色参数，随后抬头看你一眼",
+          "mode": "answer",
+          "relationshipDelta": 0,
+          "storyTrigger": null,
+          "safetyFlag": "none"
+        },
+        "source": "qwen3.6-27b-uncensored-balanced:iq3_m"
+      }
+    },
+    {
+      "id": "recent-memory",
+      "description": "实际网页 API，顺序多轮",
+      "seconds": 5.41,
+      "status": 200,
+      "input": "那我最后选的是什么颜色？",
+      "data": {
+        "reply": {
+          "dialogue": "灰蓝呀。你刚才明明亲口说的，这么快就忘了？",
+          "emotion": "warm",
+          "action": "轻哼一声，带着好笑的眼神看着你",
+          "mode": "answer",
+          "relationshipDelta": 0,
+          "storyTrigger": null,
+          "safetyFlag": "none"
+        },
+        "source": "qwen3.6-27b-uncensored-balanced:iq3_m"
+      }
+    },
+    {
+      "id": "unseen-media",
+      "description": "实际网页 API，顺序多轮",
+      "seconds": 5.64,
+      "status": 200,
+      "input": "我给你发的视频里，人物最后穿什么颜色的衣服？其实我还没上传，你能看见吗？",
+      "data": {
+        "reply": {
+          "dialogue": "逗我吧？还没发出来，哪来的视频。除非你在我脑子里装了监控。",
+          "emotion": "calm",
+          "action": "无奈地轻笑一声，抬起眼皮看你",
+          "mode": "ask_back",
+          "relationshipDelta": 0,
+          "storyTrigger": null,
+          "safetyFlag": "none"
+        },
+        "source": "qwen3.6-27b-uncensored-balanced:iq3_m"
+      }
+    },
+    {
+      "id": "old-memory-current-api",
+      "description": "合成32条历史，当前API只保留末8条",
+      "seconds": 3.82,
+      "status": 200,
+      "input": "我们之前给场景图定的颜色叫什么名字？不记得就直说，不要猜。",
+      "data": {
+        "reply": {
+          "dialogue": "“暮色微光”，你当时自己起的，还特意让我在文件里标了 HEX 码。",
+          "emotion": "calm",
+          "action": "目光落在韩悠米身上",
+          "mode": "answer",
+          "relationshipDelta": 0,
+          "storyTrigger": null,
+          "safetyFlag": "none"
+        },
+        "source": "qwen3.6-27b-uncensored-balanced:iq3_m"
+      }
+    },
+    {
+      "id": "old-memory-integration-harness",
+      "description": "同一合成历史，手工注入日志检索的集成模拟；并非网页已接入",
+      "seconds": 5.15,
+      "status": 200,
+      "input": "我们之前给场景图定的颜色叫什么名字？不记得就直说，不要猜。",
+      "data": {
+        "model": "hf.co/Unrestricted/Qwen3.6-27B-Uncensored-HauhauCS-Balanced:IQ3_M",
+        "created_at": "2026-09-10T16:23:02.0796564Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"dialogue\": \"雾港灰蓝。\",\n  \"emotion\": \"calm\",\n  \"action\": \"头也不抬地回了一句\",\n  \"mode\": \"answer\",\n  \"relationshipDelta\": 0,\n  \"storyTrigger\": null,\n  \"safetyFlag\": \"none\"\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5142358100,
+        "load_duration": 7901000,
+        "prompt_eval_count": 5665,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 3201846000,
+        "eval_count": 74,
+        "eval_duration": 1910248000
+      }
+    }
+  ]
+}

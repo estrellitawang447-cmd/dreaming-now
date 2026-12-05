@@ -1,0 +1,14 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+
+# Keep all dependency data on this exFAT project drive. exFAT does not support
+# the symlinks used by pnpm's default isolated linker.
+storeDir: .pnpm-store
+cacheDir: .pnpm-cache
+stateDir: .pnpm-state
+nodeLinker: hoisted
+packageImportMethod: copy
+confirmModulesPurge: false
+trustLockfile: true

@@ -1,0 +1,22 @@
+* text=auto
+
+# Shell scripts must keep Unix line endings when the drive is mounted on macOS.
+*.sh text eol=lf
+*.command text eol=lf
+
+# Windows launchers keep native line endings.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+# Do not rewrite binary assets while moving the drive between systems.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.woff binary
+*.woff2 binary
+*.pptx binary

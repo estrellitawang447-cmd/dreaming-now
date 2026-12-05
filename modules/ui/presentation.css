@@ -1,0 +1,182 @@
+/* Modern typesetting and coordinated motion. Content and scene assets are unchanged. */
+.night-manuscript {
+  --ui-font: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --ui-display: "Arial", "Helvetica Neue", "Microsoft YaHei UI", sans-serif;
+  --ease-settle: cubic-bezier(.16, 1, .3, 1);
+  --ease-respond: cubic-bezier(.2, .75, .25, 1);
+  font-family: var(--ui-font);
+  -webkit-font-smoothing: antialiased;
+}
+/* Legacy components declare font shorthands at many specificity levels.
+   Only family is centralized here; sizes, emphasis and icon geometry stay local. */
+.night-manuscript :is(h1,h2,h3,h4,p,button,input,textarea,small,b,strong,span,i,em,label,dt,dd) {
+  font-family: var(--ui-font) !important;
+}
+.night-manuscript :is(h2,h3) { letter-spacing: .035em; font-weight: 600; }
+.night-manuscript button:focus-visible { outline: 2px solid #e7d7b8; outline-offset: 4px; }
+
+/* A single flow column, instead of independently positioned blocks. */
+.home-command-column {
+  position: absolute; left: 4%; top: 15%; bottom: 14%; width: 29%;
+  display: flex; flex-direction: column; justify-content: center; gap: 2.15cqw;
+}
+.night-manuscript .night-home .home-command-column .night-home-copy {
+  position: static; width: 100%; flex: 0 0 auto;
+}
+.night-manuscript .night-home .night-home-copy h1 {
+  font-family: var(--ui-display) !important; font-weight: 600; font-size: 4.65cqw;
+  line-height: .99; letter-spacing: -.055em; margin: 1.05cqw 0 .85cqw;
+  color: #f0f3f1;
+}
+.night-manuscript .night-home h1 em { font-family: var(--ui-display) !important; font-weight: 400; }
+.night-manuscript .night-eyebrow { font-size: max(10px,.68cqw); letter-spacing: .16em; color: #aabcc7; }
+.night-manuscript .night-english { font-size: 1.28cqw; font-weight: 400; letter-spacing: .18em; line-height: 1.5; color: #c9d5da; }
+.night-manuscript .night-masthead { left: 4%; right: 4%; gap: 1.5cqw; font-size: max(10px,.65cqw); letter-spacing: .13em; }
+.night-manuscript .night-masthead>span:first-child { letter-spacing: .16em; }
+.night-manuscript .home-launch { position: static; display: flex; flex-direction: column; gap: 2.05cqw; }
+.night-manuscript .home-story-launch {
+  position: relative; inset: auto; width: 100%;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: .65cqw;
+  padding: 1.45cqw 0 1.1cqw; border-top: 1px solid #a9c0ca40; border-bottom: 1px solid #a9c0ca40;
+}
+.night-manuscript .home-play-link { grid-column: 1/-1; gap: 1.2cqw; }
+.night-manuscript .home-play-orbit { width: 4.2cqw; height: 4.2cqw; }
+.night-manuscript .home-play-words { gap: .28cqw; }
+.night-manuscript .home-play-words>small { font-size: max(10px,.65cqw); font-weight: 600; letter-spacing: .14em; color: #a8bec8; }
+.night-manuscript .home-play-words>b { font-size: 2.05cqw; font-weight: 500; letter-spacing: .035em; color: #f3ead6; }
+.night-manuscript .home-play-words>i { border: 0; font-size: max(12px,.82cqw); line-height: 1.5; padding: .25cqw 0 0; }
+.night-manuscript .home-new-link { grid-row: 2; grid-column: 2; margin: 0; padding: .4cqw 0; gap: .65cqw; font-size: max(12px,.8cqw); }
+.night-manuscript .home-story-bookmark {
+  grid-row: 2; grid-column: 1; margin: 0 0 0 5.4cqw;
+  display: grid; gap: .25cqw; white-space: normal; font-variant-numeric: tabular-nums;
+}
+.night-manuscript .home-story-bookmark>small { font-size: max(9px,.62cqw); letter-spacing: .12em; }
+.night-manuscript .home-story-bookmark>span { font-size: max(8px,.53cqw); color: #9aafba; line-height: 1.5; }
+.night-manuscript .home-tool-tabs { position: static; width: 100%; grid-template-columns: 1fr 1fr; gap: .85cqw; }
+.night-manuscript .home-tool-tabs>button { gap: .75cqw; padding: 1.05cqw .8cqw; background: #203745b8; border-color: #9eb8c54d; }
+.night-manuscript .home-tool-tabs>button:before { background: #243a47d9; }
+.night-manuscript .home-tool-tabs b { font-size: max(14px,1.05cqw); font-weight: 500; letter-spacing: .015em; }
+.night-manuscript .home-tool-tabs small { font-size: max(10px,.64cqw); letter-spacing: 0; opacity: 1; color: #a4bac5; }
+.night-manuscript .home-tool-tabs>button>span:not(:first-child) { gap: .35cqw; }
+.night-manuscript .home-tool-tabs em { font-size: 1.1cqw; color: #e4cfab; }
+.night-manuscript .home-entry-icon {
+  width: clamp(24px,2.2cqw,36px); height: clamp(24px,2.2cqw,36px); flex: 0 0 auto;
+  fill: none; stroke: #dcc9a9; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  overflow: visible;
+}
+.home-entry-icon g { transition: transform .45s var(--ease-settle); }
+.home-tool-tabs>button:is(:hover,:focus-visible,[aria-expanded=true]) .home-cast-portrait { transform: translateY(-1.5px); }
+.home-tool-tabs>button:is(:hover,:focus-visible,[aria-expanded=true]) .home-cast-details { transform: translateX(1px); }
+.home-tool-tabs>button:is(:hover,:focus-visible,[aria-expanded=true]) .home-chat-outgoing { transform: translate(-1px,-1px); }
+.home-tool-tabs>button:is(:hover,:focus-visible,[aria-expanded=true]) .home-chat-reply { transform: translate(1px,1px); }
+.night-manuscript .night-home-footer { left: 4%; right: 4%; bottom: 4%; padding-top: 1cqw; gap: 2cqw; }
+.night-manuscript .night-home-footer nav { gap: 1.7cqw; }
+.night-manuscript .night-home-footer button { font-size: max(12px,.8cqw); letter-spacing: .035em; min-height: 30px; }
+.night-manuscript .night-home-footer>small { font-size: max(9px,.6cqw); letter-spacing: .1em; }
+
+/* Trays stay outside the reading column and share a stable header/body/footer. */
+.night-manuscript .home-member-tray {
+  left: calc(100% + 3cqw); right: auto; bottom: 0; width: 64cqw; z-index: 5;
+  max-height: 100%; overflow-y: auto; padding: 1.7cqw 2cqw;
+  background: linear-gradient(130deg,#132c3aef,#112330ed); border-color: #92afba70;
+  box-shadow: 0 18px 60px #030c1455; border-radius: 4px;
+}
+.night-manuscript .home-member-tray>header { padding-bottom: .9cqw; border-bottom: 1px solid #adc1c330; }
+.night-manuscript .home-member-tray>header small { font-size: max(10px,.65cqw); letter-spacing: .12em; }
+.night-manuscript .home-member-tray h2 { font-size: max(22px,1.75cqw); font-weight: 600; letter-spacing: .025em; margin: .35cqw 0 0; }
+.night-manuscript .home-member-tray>p { font-size: max(12px,.82cqw); line-height: 1.6; margin: .9cqw 0 1.25cqw; }
+.night-manuscript .home-member-grid button { min-width: 0; }
+.night-manuscript .home-member-grid b { font-size: max(14px,1.05cqw); font-weight: 500; }
+.night-manuscript .home-member-grid i { font-size: max(10px,.67cqw); line-height: 1.5; }
+.night-manuscript .home-member-grid small { font-size: max(9px,.62cqw); font-style: normal; }
+.night-manuscript .home-member-tray>footer { font-size: max(11px,.73cqw); }
+.night-manuscript .home-member-tray>footer>button { font-size: max(12px,.85cqw); }
+.night-manuscript .home-chat-picks b { font-size: max(20px,1.5cqw); font-weight: 500; letter-spacing: .025em; }
+.night-manuscript .home-chat-picks small { font-size: max(12px,.78cqw); }
+
+/* Interior reading follows the same modern type hierarchy, without new panels. */
+.night-manuscript .game-scene .dialogue-current p { font-size: clamp(16px,1.35cqw,23px); line-height: 1.85; letter-spacing: .025em; }
+.night-manuscript .game-scene .reading-tools>b { font-weight: 600; font-size: clamp(16px,1.3cqw,21px); letter-spacing: .055em; }
+.night-manuscript .game-scene .reading-tools { gap: 1.1cqw; }
+.night-manuscript .game-scene .reading-tools>span { letter-spacing: .04em; }
+.night-manuscript .game-scene .reading-tools button { font-size: max(11px,.78cqw); }
+.night-manuscript .game-scene .draft-latch b { font-weight: 500; letter-spacing: .025em; }
+.night-manuscript .game-scene .draft-writing textarea { font-size: max(14px,1.05cqw); line-height: 1.7; }
+.night-manuscript .game-scene .draft-ideas button span { font-size: max(12px,.9cqw); line-height: 1.65; }
+.night-manuscript .folio-sheet h3 { font-weight: 500; letter-spacing: .05em; }
+.night-manuscript .folio-sheet>p { line-height: 1.7; }
+.night-manuscript .folio-file-action button,.night-manuscript .folio-index b { font-weight: 500; letter-spacing: .025em; }
+.night-manuscript .companion-log p { line-height: 1.85; letter-spacing: .015em; }
+
+/* Respond quickly; settle softly. No perpetual motion or input lock. */
+.night-manuscript .home-play-link,.night-manuscript .home-tool-tabs>button {
+  transition: transform .38s var(--ease-settle),background .3s,border-color .3s,box-shadow .3s;
+}
+.night-manuscript .home-play-orbit { transition: transform .45s var(--ease-settle); }
+.night-manuscript .home-play-link:is(:hover,:focus-visible) .home-play-orbit { transform: scale(1.07); }
+.night-manuscript .home-play-orbit:before { transition: transform .75s var(--ease-settle); }
+.night-manuscript .home-play-words>b { transition: transform .4s var(--ease-settle),color .3s; }
+.night-manuscript .home-play-link:is(:hover,:focus-visible) .home-play-words>b { transform: translateX(.35cqw); color: #fff3d9; }
+.night-manuscript .home-play-link:active { transform: scale(.985); }
+.night-manuscript .home-tool-tabs>button:is(:hover,:focus-visible,[aria-expanded=true]) {
+  transform: translateY(-.42cqw); background: #2b495bd9; border-color: #d2c3a7;
+  box-shadow: 0 8px 22px #050e182e,inset 0 1px #ecf3f222;
+}
+.night-manuscript .home-tool-tabs>button:active { transform: translateY(-.1cqw) scale(.975); transition-duration: .1s; }
+.night-manuscript .home-tool-tabs>button:after {
+  content: ""; position: absolute; left: .8cqw; right: .8cqw; bottom: 0; height: 2px;
+  background: #dbc8a4; transform: scaleX(0); transform-origin: left; transition: transform .42s var(--ease-settle);
+}
+.night-manuscript .home-tool-tabs>button:is(:hover,:focus-visible,[aria-expanded=true]):after { transform: scaleX(1); }
+.night-manuscript .home-member-tray { animation: command-unfold .42s var(--ease-settle) both; transform-origin: left bottom; }
+.night-manuscript .home-member-tray.is-closing { animation: command-fold .18s ease-in both; pointer-events: none; }
+.night-manuscript .home-member-grid>button,.night-manuscript .home-chat-picks>button {
+  animation: command-item-in .4s var(--ease-settle) backwards;
+  transition: transform .3s var(--ease-settle),background .25s,border-color .25s;
+}
+.home-member-grid>button:nth-child(2),.home-chat-picks>button:nth-child(2){animation-delay:35ms}
+.home-member-grid>button:nth-child(3){animation-delay:70ms}.home-member-grid>button:nth-child(4){animation-delay:105ms}
+.home-member-grid>button:nth-child(5){animation-delay:140ms}.home-member-grid>button:nth-child(6){animation-delay:175ms}
+.night-manuscript .home-member-grid>button:is(:hover,:focus-visible),.night-manuscript .home-chat-picks>button:is(:hover,:focus-visible) { transform: translateY(-3px); }
+.night-manuscript .home-member-grid em,.night-manuscript .home-chat-picks i { transition: transform .3s var(--ease-settle); }
+.night-manuscript .home-member-grid>button:is(:hover,:focus-visible) em,.night-manuscript .home-chat-picks>button:is(:hover,:focus-visible) i { transform: translate(2px,-2px); }
+.night-manuscript.menu-enter .night-home-copy { animation: command-item-in .65s var(--ease-settle) both; }
+.night-manuscript.menu-enter .home-story-launch { animation: command-item-in .65s var(--ease-settle) .07s both; }
+.night-manuscript.menu-enter .home-tool-tabs { animation: command-item-in .65s var(--ease-settle) .14s both; }
+.night-manuscript .game-scene .draft-paper { animation: command-unfold .38s var(--ease-settle) both; }
+.night-manuscript .game-scene .draft-ideas button { animation-name: command-item-in; animation-duration: .38s; animation-timing-function: var(--ease-settle); }
+.night-manuscript .scene-transition-curtain { position:absolute; z-index:60; inset:0; background:#03070c; opacity:1; transition:opacity .69s ease; }
+.night-manuscript .scene-transition-curtain:is(.is-reveal,.is-arrive) { opacity:0; }
+.night-manuscript .game-scene:is(.stage-phase-black,.stage-phase-reveal,.stage-phase-arrive) :is(.game-hud,.dialogue-console,.workstation-investigation,.workstation-continue) { opacity:0; visibility:hidden; pointer-events:none; }
+.night-manuscript .game-scene:is(.stage-phase-black,.stage-phase-reveal) .game-stage { opacity:0; visibility:hidden; }
+.night-manuscript .game-scene.stage-phase-arrive .game-stage .actor { animation:scene-actor-arrive .52s var(--ease-settle) both; }
+.night-manuscript .game-scene.stage-phase-arrive .game-stage .actor:nth-child(2) { animation-delay:.13s; }
+.night-manuscript .game-scene.stage-phase-ready:not(.scene-only) :is(.game-hud,.dialogue-console,.workstation-investigation,.workstation-continue) { animation:scene-dialogue-arrive .24s ease both; }
+@keyframes scene-actor-arrive { from { opacity:0; translate:0 7%; } to { opacity:1; translate:0 0; } }
+@keyframes scene-dialogue-arrive { from { opacity:0; } to { opacity:1; } }
+@keyframes command-unfold { from { opacity:0; transform:translate(16px,12px) scale(.975); } to { opacity:1; transform:none; } }
+@keyframes command-fold { to { opacity:0; transform:translate(-10px,6px) scale(.98); } }
+@keyframes command-item-in { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+@media(max-width:1000px) {
+  .home-command-column { width:33%; top:14%; bottom:15%; gap:1.6cqw; }
+  .night-manuscript .home-launch { gap:1.7cqw; }
+  .night-manuscript .home-member-tray { left:calc(100% + 1cqw); width:62cqw; padding:1.5cqw; }
+  .night-manuscript .home-member-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .night-manuscript .home-tool-tabs>button { gap:.5cqw; padding:.9cqw .65cqw; }
+  .night-manuscript .home-tool-tabs small { white-space:normal; font-size:9px; }
+  .night-manuscript .home-tool-tabs em { display:none; }
+  .night-manuscript .home-story-bookmark>span { max-width:18cqw; }
+  .night-manuscript .home-member-tray>footer { flex-wrap:wrap; gap:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .night-manuscript .home-play-link,.night-manuscript .home-play-orbit,.night-manuscript .home-play-words>b,
+  .night-manuscript .home-tool-tabs>button,.night-manuscript .home-entry-icon g,
+  .night-manuscript .home-member-grid>button,.night-manuscript .home-chat-picks>button { transform:none!important; }
+  .night-manuscript .home-member-tray.is-closing { visibility:hidden; }
+}
+/* Unillustrated authored scenes use a deliberate neutral stage instead of a broken or misleading image. */
+.game-scene-backdrop.fallback-stage{background:radial-gradient(circle at 65% 34%,rgba(83,111,126,.24),transparent 32%),linear-gradient(145deg,#1d3340,#0b1823 66%,#101d28)}
+.game-stage.is-trio{justify-content:center;gap:0}
+.game-stage.is-trio .actor{width:34%}
+.game-stage.is-trio .companion-center{margin:0 -4%}
+@media(max-width:760px){.game-stage.is-trio .actor{width:38%}.game-stage.is-trio .companion-center{margin:0 -9%}}
